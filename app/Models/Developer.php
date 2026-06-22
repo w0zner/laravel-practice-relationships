@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Developer extends Model
+{
+    protected $fillable = ['name'];
+
+    public function projects() {
+        return $this->belongsToMany(Developer::class)->withTimestamps();
+    }
+}
